@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Klaro — Sube de nivel financiero</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F7F4;
+  --surface: #FFFFFF;
+  --surface2: #F2F1EE;
+  --ink: #0D0D0F;
+  --ink2: #5A5A6A;
+  --ink3: #9A9AAA;
+  --electric: #2563EB;
+  --cyan: #06B6D4;
+  --violet: #7C3AED;
+  --glow: rgba(37,99,235,0.15);
+  --glow-cyan: rgba(6,182,212,0.2);
+  --glow-violet: rgba(124,58,237,0.15);
+  --grad1: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+  --grad2: linear-gradient(135deg, #06B6D4 0%, #2563EB 100%);
+  --grad3: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+  --r: 20px;
+  --r-sm: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; background: var(--bg); font-family: 'DM Sans', sans-serif; overflow: hidden; }
+
+/* PHONE FRAME */
+.frame {
+  width: 390px; height: 844px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+}
+@media (max-width: 420px) {
+  .frame { width: 100vw; height: 100vh; }
+}
+
+/* SCREENS */
+.screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  opacity: 0; pointer-events: none;
+  transition: opacity .35s cubic-bezier(.4,0,.2,1), transform .35s cubic-bezier(.4,0,.2,1);
+  transform: translateX(30px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.screen.active {
+  opacity: 1; pointer-events: all;
+  transform: translateX(0);
+}
+.screen.exit {
+  opacity: 0; transform: translateX(-30px);
+}
+
+/* STATUS BAR */
+.statusbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 24px 0;
+  font-size: 12px; font-weight: 500; color: var(--ink2);
+  flex-shrink: 0;
+}
+
+/* NAV BAR */
+.navbar {
+  display: flex; justify-content: space-around; align-items: center;
+  padding: 12px 0 20px;
+  background: rgba(248,247,244,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(0,0,0,0.06);
+  flex-shrink: 0;
+  position: sticky; bottom: 0;
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  cursor: pointer; padding: 4px 16px;
+  border: none; background: none;
+}
+.nav-icon { font-size: 22px; }
+.nav-label { font-size: 10px; color: var(--ink3); font-weight: 500; }
+.nav-item.active .nav-label { color: var(--electric); }
+.nav-item.active .nav-icon { filter: none; }
+
+/* SCROLL CONTENT */
+.scroll-content {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  padding-bottom: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===================== ONBOARDING ===================== */
+#screen-onboarding {
+  background: linear-gradient(160deg, #0A0A1A 0%, #0D1130 40%, #120820 100%);
+  justify-content: space-between;
+  padding: 0;
+}
+.onboard-top {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60px 32px 0;
+  position: relative;
+}
+.orb {
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #7C3AED, #2563EB 50%, #06B6D4 100%);
+  position: relative;
+  animation: float 3s ease-in-out infinite;
+  box-shadow: 0 0 80px rgba(124,58,237,0.4), 0 0 160px rgba(37,99,235,0.2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+.clari-face {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.clari-eyes {
+  display: flex; gap: 18px;
+}
+.clari-eye {
+  width: 16px; height: 16px; background: white; border-radius: 50%;
+  position: relative; animation: blink 4s ease-in-out infinite;
+}
+.clari-eye::after {
+  content: '';
+  width: 8px; height: 8px;
+  background: #0D0D1A;
+  border-radius: 50%;
+  position: absolute; top: 3px; left: 3px;
+}
+@keyframes blink {
+  0%,90%,100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+.clari-smile {
+  width: 28px; height: 14px;
+  border: 3px solid white;
+  border-top: none;
+  border-radius: 0 0 28px 28px;
+}
+.onboard-rings {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  animation: ring-pulse 2s ease-out infinite;
+}
+@keyframes ring-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(124,58,237,0.3); }
+  100% { box-shadow: 0 0 0 50px rgba(124,58,237,0); }
+}
+.clari-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px; font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 3px;
+  margin-top: 20px;
+}
+.onboard-headline {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px; font-weight: 800;
+  color: white;
+  text-align: center;
+  line-height: 1.1;
+  margin-top: 28px;
+}
+.onboard-headline span {
+  background: linear-gradient(90deg, #06B6D4, #7C3AED);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.onboard-sub {
+  font-size: 15px; color: rgba(255,255,255,0.45);
+  text-align: center; margin-top: 12px;
+  line-height: 1.6;
+}
+.onboard-bottom {
+  padding: 32px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.stars-row {
+  display: flex; gap: 4px; justify-content: center; margin-bottom: 8px;
+}
+.star { font-size: 18px; }
+.onboard-social {
+  font-size: 13px; color: rgba(255,255,255,0.3);
+  text-align: center; margin-bottom: 4px;
+}
+
+/* BUTTONS */
+.btn-primary {
+  width: 100%;
+  padding: 18px;
+  border-radius: 16px;
+  border: none;
+  background: var(--grad1);
+  color: white;
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: .3px;
+  box-shadow: 0 8px 32px rgba(37,99,235,0.35);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-primary:active { transform: scale(0.98); box-shadow: 0 4px 16px rgba(37,99,235,0.3); }
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 100%);
+}
+.btn-ghost {
+  width: 100%; padding: 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255,255,255,0.12);
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-size: 15px; font-weight: 500;
+  cursor: pointer;
+}
+
+/* ===================== HOME ===================== */
+#screen-home { background: var(--bg); }
+.home-header {
+  padding: 20px 24px 0;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.home-greeting { font-size: 13px; color: var(--ink3); font-weight: 500; }
+.home-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 800;
+  color: var(--ink);
+}
+.avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--grad1);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 700; color: white;
+}
+.streak-banner {
+  margin: 16px 24px 0;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
+  border-radius: var(--r);
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 8px 24px rgba(255,107,53,0.25);
+  position: relative; overflow: hidden;
+}
+.streak-banner::before {
+  content: '';
+  position: absolute; right: -20px; top: -20px;
+  width: 100px; height: 100px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+.streak-fire { font-size: 32px; animation: wiggle 1s ease-in-out infinite; }
+@keyframes wiggle {
+  0%,100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+.streak-info { flex: 1; }
+.streak-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px; font-weight: 800; color: white; line-height: 1;
+}
+.streak-label { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+.streak-cta {
+  background: rgba(255,255,255,0.2);
+  border: none; border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 12px; font-weight: 600; color: white;
+  cursor: pointer;
+}
+.stats-row {
+  display: flex; gap: 12px;
+  padding: 16px 24px 0;
+}
+.stat-card {
+  flex: 1;
+  background: var(--surface);
+  border-radius: var(--r);
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.stat-icon { font-size: 20px; }
+.stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 800; color: var(--ink);
+}
+.stat-lbl { font-size: 11px; color: var(--ink3); font-weight: 500; }
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--ink);
+  padding: 20px 24px 12px;
+}
+.next-lesson-card {
+  margin: 0 24px;
+  background: var(--surface);
+  border-radius: var(--r);
+  padding: 20px;
+  border: 1px solid rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: transform .15s;
+  position: relative; overflow: hidden;
+}
+.next-lesson-card:active { transform: scale(0.98); }
+.next-lesson-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--grad1);
+}
+.lesson-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(37,99,235,0.08);
+  border-radius: 8px; padding: 4px 10px;
+  font-size: 11px; font-weight: 600; color: var(--electric);
+  margin-bottom: 10px;
+}
+.lesson-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 700; color: var(--ink);
+  margin-bottom: 6px;
+}
+.lesson-sub { font-size: 13px; color: var(--ink3); margin-bottom: 14px; }
+.lesson-meta { display: flex; align-items: center; gap: 12px; }
+.lesson-time {
+  font-size: 12px; color: var(--ink3);
+  display: flex; align-items: center; gap: 4px;
+}
+.progress-mini {
+  flex: 1; height: 6px;
+  background: var(--surface2);
+  border-radius: 99px; overflow: hidden;
+}
+.progress-mini-fill {
+  height: 100%; border-radius: 99px;
+  background: var(--grad1);
+  width: 35%;
+  animation: progress-in .8s ease forwards;
+}
+@keyframes progress-in {
+  from { width: 0; }
+}
+.levels-scroll {
+  display: flex; gap: 12px;
+  padding: 0 24px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.levels-scroll::-webkit-scrollbar { display: none; }
+.level-chip {
+  flex-shrink: 0;
+  background: var(--surface);
+  border-radius: var(--r);
+  padding: 14px 18px;
+  min-width: 130px;
+  border: 1px solid rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: transform .15s;
+}
+.level-chip:active { transform: scale(0.97); }
+.level-chip.locked { opacity: 0.45; }
+.level-chip.current { border-color: var(--electric); background: rgba(37,99,235,0.04); }
+.level-num { font-size: 10px; color: var(--ink3); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.level-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700; color: var(--ink);
+  margin: 4px 0 2px;
+}
+.level-topic { font-size: 11px; color: var(--ink3); }
+.level-badge { font-size: 22px; margin-bottom: 8px; }
+
+/* ===================== LESSON ===================== */
+#screen-lesson { background: var(--bg); }
+.lesson-header {
+  padding: 20px 24px 16px;
+  display: flex; align-items: center; gap: 16px;
+  flex-shrink: 0;
+}
+.back-btn {
+  width: 40px; height: 40px;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.06);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; cursor: pointer;
+}
+.lesson-progress-bar {
+  flex: 1; height: 8px;
+  background: var(--surface2);
+  border-radius: 99px; overflow: hidden;
+}
+.lesson-progress-fill {
+  height: 100%; border-radius: 99px;
+  background: var(--grad1);
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+.xp-pill {
+  background: rgba(37,99,235,0.08);
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-size: 12px; font-weight: 700; color: var(--electric);
+  display: flex; align-items: center; gap: 4px;
+}
+.question-wrap {
+  flex: 1;
+  padding: 0 24px;
+  display: flex; flex-direction: column;
+}
+
+/* CLARI BUBBLE */
+.clari-bubble-row {
+  display: flex; align-items: flex-end; gap: 12px; margin-bottom: 20px;
+}
+.clari-mini {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #7C3AED, #2563EB 60%, #06B6D4);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(124,58,237,0.3);
+  animation: float 3s ease-in-out infinite;
+}
+.clari-mini-face { display: flex; gap: 5px; }
+.clari-mini-eye {
+  width: 5px; height: 5px; background: white; border-radius: 50%;
+}
+.bubble {
+  background: var(--surface);
+  border-radius: 18px 18px 18px 4px;
+  padding: 14px 16px;
+  font-size: 14px; color: var(--ink); line-height: 1.5;
+  border: 1px solid rgba(0,0,0,0.06);
+  max-width: calc(100% - 56px);
+  animation: bubble-in .3s ease;
+}
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.q-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 800;
+  color: var(--ink); line-height: 1.2;
+  margin-bottom: 8px;
+}
+.q-sub { font-size: 14px; color: var(--ink3); margin-bottom: 24px; line-height: 1.5; }
+.options-list { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.option-btn {
+  width: 100%; padding: 16px 20px;
+  background: var(--surface);
+  border: 1.5px solid rgba(0,0,0,0.08);
+  border-radius: 16px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: all .2s;
+}
+.option-btn:active { transform: scale(0.98); }
+.option-btn.correct {
+  background: rgba(16,185,129,0.08);
+  border-color: #10B981;
+}
+.option-btn.wrong {
+  background: rgba(239,68,68,0.06);
+  border-color: #EF4444;
+}
+.option-letter {
+  width: 32px; height: 32px; border-radius: 10px;
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700; color: var(--ink2);
+  flex-shrink: 0;
+  transition: all .2s;
+}
+.option-btn.correct .option-letter { background: #10B981; color: white; }
+.option-btn.wrong .option-letter { background: #EF4444; color: white; }
+.option-text { font-size: 14px; color: var(--ink); font-weight: 500; }
+.lesson-footer {
+  padding: 16px 24px 0;
+  flex-shrink: 0;
+}
+.btn-check {
+  width: 100%; padding: 18px;
+  border-radius: 16px; border: none;
+  background: var(--surface2);
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--ink3);
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-check.ready {
+  background: var(--grad1);
+  color: white;
+  box-shadow: 0 8px 24px rgba(37,99,235,0.3);
+}
+
+/* FACT CARD */
+.fact-card {
+  background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(124,58,237,0.06) 100%);
+  border: 1px solid rgba(37,99,235,0.12);
+  border-radius: var(--r);
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.fact-label {
+  font-size: 11px; font-weight: 700; color: var(--electric);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+}
+.fact-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 40px; font-weight: 800;
+  background: var(--grad1);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.fact-desc { font-size: 13px; color: var(--ink3); margin-top: 6px; line-height: 1.5; }
+
+/* ===================== REWARD ===================== */
+#screen-reward {
+  background: linear-gradient(160deg, #0A0A1A 0%, #0D1130 50%, #0A0A1A 100%);
+  align-items: center; justify-content: center;
+  padding: 40px 32px;
+}
+.reward-orb {
+  width: 160px; height: 160px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #10B981, #06B6D4 60%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px;
+  animation: reward-pulse 1s ease-out;
+  box-shadow: 0 0 60px rgba(16,185,129,0.4), 0 0 120px rgba(6,182,212,0.2);
+  margin-bottom: 32px;
+}
+@keyframes reward-pulse {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.reward-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 40px; font-weight: 800; color: white;
+  text-align: center; line-height: 1; margin-bottom: 8px;
+  animation: slide-up .5s .2s ease both;
+}
+.reward-sub {
+  font-size: 15px; color: rgba(255,255,255,0.45);
+  text-align: center; margin-bottom: 40px;
+  animation: slide-up .5s .3s ease both;
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.xp-earned {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 20px; padding: 16px 28px;
+  margin-bottom: 40px;
+  animation: slide-up .5s .4s ease both;
+}
+.xp-earned-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px; font-weight: 800;
+  background: linear-gradient(90deg, #06B6D4, #7C3AED);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.xp-earned-lbl { font-size: 14px; color: rgba(255,255,255,0.5); }
+.confetti-row {
+  display: flex; gap: 12px; margin-bottom: 40px;
+  animation: slide-up .5s .5s ease both;
+}
+.badge-pill {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px; padding: 12px 18px;
+  text-align: center;
+}
+.badge-emoji { font-size: 24px; margin-bottom: 4px; }
+.badge-name { font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 500; }
+.reward-btn-wrap {
+  width: 100%;
+  animation: slide-up .5s .6s ease both;
+}
+
+/* ===================== PROFILE ===================== */
+#screen-profile { background: var(--bg); }
+.profile-hero {
+  background: linear-gradient(135deg, #0D0D2A 0%, #1A1040 100%);
+  padding: 24px 24px 32px;
+  position: relative; overflow: hidden;
+}
+.profile-hero::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(124,58,237,0.3), transparent 70%);
+  border-radius: 50%;
+}
+.profile-top {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+}
+.profile-avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--grad1);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 24px; font-weight: 800; color: white;
+  border: 3px solid rgba(255,255,255,0.2);
+}
+.profile-info-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 800; color: white;
+}
+.profile-info-level {
+  font-size: 13px; color: rgba(255,255,255,0.45); margin-top: 2px;
+}
+.level-progress-wrap {
+  background: rgba(255,255,255,0.08);
+  border-radius: var(--r);
+  padding: 16px;
+}
+.level-progress-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+}
+.level-progress-label { font-size: 12px; color: rgba(255,255,255,0.45); font-weight: 500; }
+.level-progress-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700; color: white;
+}
+.level-bar {
+  height: 10px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden;
+}
+.level-bar-fill {
+  height: 100%; width: 65%; border-radius: 99px;
+  background: linear-gradient(90deg, #06B6D4, #7C3AED);
+  position: relative;
+}
+.level-bar-fill::after {
+  content: '';
+  position: absolute; right: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 14px; height: 14px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(124,58,237,0.6);
+}
+.stats-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px; padding: 20px 24px 0;
+}
+.stat-mini {
+  background: var(--surface);
+  border-radius: var(--r-sm);
+  padding: 14px 12px;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.stat-mini-emoji { font-size: 20px; margin-bottom: 6px; }
+.stat-mini-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 800; color: var(--ink);
+}
+.stat-mini-lbl { font-size: 10px; color: var(--ink3); font-weight: 500; margin-top: 2px; }
+.badges-section { padding: 20px 24px 0; }
+.badges-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.badge-item {
+  background: var(--surface);
+  border-radius: var(--r-sm);
+  padding: 12px 8px;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.badge-item.locked { opacity: 0.35; }
+.badge-item-emoji { font-size: 24px; margin-bottom: 6px; }
+.badge-item-name { font-size: 10px; color: var(--ink3); font-weight: 500; }
+.next-level-card {
+  margin: 20px 24px 0;
+  background: linear-gradient(135deg, rgba(37,99,235,0.06), rgba(124,58,237,0.06));
+  border: 1px solid rgba(37,99,235,0.12);
+  border-radius: var(--r);
+  padding: 18px;
+}
+.next-level-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px;
+}
+.next-level-sub { font-size: 12px; color: var(--ink3); margin-bottom: 14px; }
+.topics-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.topic-chip {
+  background: rgba(37,99,235,0.08);
+  border-radius: 8px; padding: 5px 10px;
+  font-size: 11px; font-weight: 600; color: var(--electric);
+}
+
+/* LESSON STATES */
+.q-step { display: none; }
+.q-step.active { display: flex; flex-direction: column; flex: 1; }
+
+/* FEEDBACK BAR */
+.feedback-bar {
+  padding: 16px 20px;
+  border-radius: 16px;
+  margin: 12px 0;
+  display: none;
+  align-items: center;
+  gap: 12px;
+}
+.feedback-bar.show { display: flex; }
+.feedback-bar.correct { background: rgba(16,185,129,0.1); }
+.feedback-bar.wrong { background: rgba(239,68,68,0.08); }
+.feedback-icon { font-size: 22px; }
+.feedback-text { font-size: 13px; line-height: 1.4; }
+.feedback-text strong { display: block; font-weight: 700; margin-bottom: 2px; }
+.feedback-bar.correct .feedback-text strong { color: #059669; }
+.feedback-bar.wrong .feedback-text strong { color: #DC2626; }
+.feedback-text span { color: var(--ink3); }
+</style>
+</head>
+<body>
+<div class="frame">
+
+<!-- ====== ONBOARDING ====== -->
+<div id="screen-onboarding" class="screen active">
+  <div class="statusbar" style="color:rgba(255,255,255,0.3)">
+    <span>9:41</span><span>●●●</span>
+  </div>
+  <div class="onboard-top">
+    <div class="orb">
+      <div class="onboard-rings"></div>
+      <div class="clari-face">
+        <div class="clari-eyes">
+          <div class="clari-eye"></div>
+          <div class="clari-eye"></div>
+        </div>
+        <div class="clari-smile"></div>
+      </div>
+    </div>
+    <div class="clari-name">CLARI</div>
+    <div class="onboard-headline">Sube de nivel<br>en tu vida<br><span>financiera.</span></div>
+    <div class="onboard-sub">5 minutos al día.<br>Resultados para siempre.</div>
+  </div>
+  <div class="onboard-bottom">
+    <div class="stars-row">
+      <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span>
+    </div>
+    <div class="onboard-social" style="color:rgba(255,255,255,0.3);font-size:12px;">+12,000 jóvenes ya subieron de nivel</div>
+    <button class="btn-primary" onclick="goTo('home')">Empezar gratis →</button>
+    <button class="btn-ghost" onclick="goTo('home')">Ya tengo cuenta</button>
+  </div>
+</div>
+
+<!-- ====== HOME ====== -->
+<div id="screen-home" class="screen">
+  <div class="statusbar"><span>9:41</span><span>100%</span></div>
+  <div class="scroll-content">
+    <div class="home-header">
+      <div>
+        <div class="home-greeting">Buenos días 👋</div>
+        <div class="home-name">Tú puedes.</div>
+      </div>
+      <div class="avatar">TÚ</div>
+    </div>
+
+    <div class="streak-banner">
+      <div class="streak-fire">🔥</div>
+      <div class="streak-info">
+        <div class="streak-num">7</div>
+        <div class="streak-label">días seguidos — ¡no lo rompas!</div>
+      </div>
+      <button class="streak-cta">Ver racha</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-val">1,240</div>
+        <div class="stat-lbl">XP Total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-val">Nivel 2</div>
+        <div class="stat-lbl">Organizado</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-val">4</div>
+        <div class="stat-lbl">Badges</div>
+      </div>
+    </div>
+
+    <div class="section-title">Siguiente lección</div>
+    <div class="next-lesson-card" onclick="goTo('lesson')">
+      <div class="lesson-tag">⚡ Nivel 2 · Organizado</div>
+      <div class="lesson-title">¿Qué diablos es el CAT?</div>
+      <div class="lesson-sub">La pregunta que nadie hace... y deberían.</div>
+      <div class="lesson-meta">
+        <div class="lesson-time">⏱ 5 min</div>
+        <div class="progress-mini"><div class="progress-mini-fill"></div></div>
+        <div style="font-size:12px;color:var(--ink3)">35%</div>
+      </div>
+    </div>
+
+    <div class="section-title">Tu camino</div>
+    <div class="levels-scroll">
+      <div class="level-chip" style="opacity:1">
+        <div class="level-badge">🧗</div>
+        <div class="level-num">Nivel 1 · Completado ✓</div>
+        <div class="level-name">Superviviente</div>
+        <div class="level-topic">Presupuesto · Gastos</div>
+      </div>
+      <div class="level-chip current">
+        <div class="level-badge">📋</div>
+        <div class="level-num">Nivel 2 · Actual</div>
+        <div class="level-name">Organizado</div>
+        <div class="level-topic">Ahorro · Hábitos</div>
+      </div>
+      <div class="level-chip locked">
+        <div class="level-badge">🏗️</div>
+        <div class="level-num">Nivel 3 · Bloqueado</div>
+        <div class="level-name">Constructor</div>
+        <div class="level-topic">Emergencias · Metas</div>
+      </div>
+      <div class="level-chip locked">
+        <div class="level-badge">📈</div>
+        <div class="level-num">Nivel 4 · Bloqueado</div>
+        <div class="level-name">Inversionista</div>
+        <div class="level-topic">CETES · ETFs</div>
+      </div>
+      <div class="level-chip locked">
+        <div class="level-badge">🏛️</div>
+        <div class="level-num">Nivel 5 · Bloqueado</div>
+        <div class="level-name">Arquitecto</div>
+        <div class="level-topic">Activos · Negocios</div>
+      </div>
+      <div class="level-chip locked">
+        <div class="level-badge">🕊️</div>
+        <div class="level-num">Nivel 6 · Bloqueado</div>
+        <div class="level-name">Libre</div>
+        <div class="level-topic">Independencia financiera</div>
+      </div>
+    </div>
+    <div style="height:20px"></div>
+  </div>
+  <div class="navbar">
+    <button class="nav-item active" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+    <button class="nav-item" onclick="goTo('lesson')"><span class="nav-icon">📚</span><span class="nav-label">Aprender</span></button>
+    <button class="nav-item" onclick="goTo('profile')"><span class="nav-icon">👤</span><span class="nav-label">Perfil</span></button>
+  </div>
+</div>
+
+<!-- ====== LESSON ====== -->
+<div id="screen-lesson" class="screen">
+  <div class="statusbar"><span>9:41</span><span>100%</span></div>
+  <div class="lesson-header">
+    <div class="back-btn" onclick="goTo('home')">←</div>
+    <div class="lesson-progress-bar">
+      <div class="lesson-progress-fill" id="lesson-progress" style="width:25%"></div>
+    </div>
+    <div class="xp-pill">⚡ <span id="xp-count">0</span> XP</div>
+  </div>
+
+  <div class="question-wrap">
+
+    <!-- STEP 1: FACT -->
+    <div class="q-step active" id="step-1">
+      <div class="clari-bubble-row">
+        <div class="clari-mini"><div class="clari-mini-face"><div class="clari-mini-eye"></div><div class="clari-mini-eye"></div></div></div>
+        <div class="bubble">Hola 👋 Hoy vamos a hablar de algo que <strong>nadie te explica</strong> pero que te cobra cada mes...</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">¿Sabías que...?</div>
+        <div class="fact-num">73%</div>
+        <div class="fact-desc">de los jóvenes en México firmó un crédito sin entender qué es el CAT. Hoy eso cambia.</div>
+      </div>
+      <div class="q-title">¿Qué es el CAT?</div>
+      <div class="q-sub">CAT = Costo Anual Total. Es el porcentaje real que pagas al año por un crédito — incluyendo intereses, comisiones y seguros. No solo la tasa.</div>
+      <div style="flex:1"></div>
+      <div class="lesson-footer" style="padding-bottom:8px">
+        <button class="btn-check ready" onclick="nextStep(2)">Entendido, siguiente →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: QUIZ 1 -->
+    <div class="q-step" id="step-2">
+      <div class="clari-bubble-row">
+        <div class="clari-mini"><div class="clari-mini-face"><div class="clari-mini-eye"></div><div class="clari-mini-eye"></div></div></div>
+        <div class="bubble">Ahora dime: ¿qué incluye el CAT que la tasa de interés NO incluye? 🤔</div>
+      </div>
+      <div class="q-title">¿Qué incluye el CAT y la tasa normal NO?</div>
+      <div class="q-sub">Elige la respuesta correcta:</div>
+      <div class="options-list" id="options-1">
+        <button class="option-btn" onclick="answer(this, false, 1)">
+          <div class="option-letter">A</div>
+          <div class="option-text">Solo los intereses del mes</div>
+        </button>
+        <button class="option-btn" onclick="answer(this, true, 1)">
+          <div class="option-letter">B</div>
+          <div class="option-text">Comisiones, seguros y otros cargos</div>
+        </button>
+        <button class="option-btn" onclick="answer(this, false, 1)">
+          <div class="option-letter">C</div>
+          <div class="option-text">El nombre del banco</div>
+        </button>
+        <button class="option-btn" onclick="answer(this, false, 1)">
+          <div class="option-letter">D</div>
+          <div class="option-text">El plazo mínimo del crédito</div>
+        </button>
+      </div>
+      <div class="feedback-bar" id="fb-1">
+        <div class="feedback-icon"></div>
+        <div class="feedback-text"><strong></strong><span></span></div>
+      </div>
+      <div class="lesson-footer" style="padding-bottom:8px">
+        <button class="btn-check" id="check-1" onclick="nextStep(3)">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: SCENARIO -->
+    <div class="q-step" id="step-3">
+      <div class="clari-bubble-row">
+        <div class="clari-mini"><div class="clari-mini-face"><div class="clari-mini-eye"></div><div class="clari-mini-eye"></div></div></div>
+        <div class="bubble">Perfecto 🎯 Ahora aplícalo a la vida real:</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">Situación real</div>
+        <div style="font-size:14px;color:var(--ink);line-height:1.6;margin-top:4px">
+          El banco A ofrece una tarjeta con <strong>tasa de 24% anual</strong>.<br>
+          El banco B ofrece una con <strong>tasa de 28% anual</strong>.<br><br>
+          El CAT del banco A es <strong>54%</strong>.<br>
+          El CAT del banco B es <strong>35%</strong>.
+        </div>
+      </div>
+      <div class="q-title">¿Cuál conviene más?</div>
+      <div class="options-list" id="options-2">
+        <button class="option-btn" onclick="answer(this, false, 2)">
+          <div class="option-letter">A</div>
+          <div class="option-text">El banco A — tiene tasa más baja</div>
+        </button>
+        <button class="option-btn" onclick="answer(this, true, 2)">
+          <div class="option-letter">B</div>
+          <div class="option-text">El banco B — su CAT es menor</div>
+        </button>
+        <button class="option-btn" onclick="answer(this, false, 2)">
+          <div class="option-letter">C</div>
+          <div class="option-text">Son iguales, la tasa es lo único que importa</div>
+        </button>
+      </div>
+      <div class="feedback-bar" id="fb-2">
+        <div class="feedback-icon"></div>
+        <div class="feedback-text"><strong></strong><span></span></div>
+      </div>
+      <div class="lesson-footer" style="padding-bottom:8px">
+        <button class="btn-check" id="check-2" onclick="goTo('reward')">Ver mi recompensa 🎉</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== REWARD ====== -->
+<div id="screen-reward" class="screen">
+  <div class="reward-orb">🎯</div>
+  <div class="reward-title">¡Subiste<br>de nivel!</div>
+  <div class="reward-sub">Completaste "¿Qué diablos es el CAT?"<br>Clari está orgullosa de ti.</div>
+  <div class="xp-earned">
+    <div>
+      <div class="xp-earned-num">+50 XP</div>
+      <div class="xp-earned-lbl">Ganados en esta lección</div>
+    </div>
+  </div>
+  <div class="confetti-row">
+    <div class="badge-pill"><div class="badge-emoji">🔥</div><div class="badge-name">Racha ×7</div></div>
+    <div class="badge-pill"><div class="badge-emoji">🎯</div><div class="badge-name">100% correcto</div></div>
+    <div class="badge-pill"><div class="badge-emoji">⚡</div><div class="badge-name">1,290 XP</div></div>
+  </div>
+  <div class="reward-btn-wrap">
+    <button class="btn-primary" onclick="goTo('home')">Seguir aprendiendo →</button>
+  </div>
+</div>
+
+<!-- ====== PROFILE ====== -->
+<div id="screen-profile" class="screen">
+  <div class="statusbar"><span>9:41</span><span>100%</span></div>
+  <div class="scroll-content">
+    <div class="profile-hero">
+      <div class="profile-top">
+        <div class="profile-avatar">TÚ</div>
+        <div>
+          <div class="profile-info-name">Tu Nombre</div>
+          <div class="profile-info-level">Nivel 2 · Organizado · León, Gto</div>
+        </div>
+      </div>
+      <div class="level-progress-wrap">
+        <div class="level-progress-header">
+          <span class="level-progress-label">Progreso al Nivel 3 — Constructor</span>
+          <span class="level-progress-val">1,240 / 2,000 XP</span>
+        </div>
+        <div class="level-bar"><div class="level-bar-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-mini"><div class="stat-mini-emoji">🔥</div><div class="stat-mini-val">7</div><div class="stat-mini-lbl">Racha días</div></div>
+      <div class="stat-mini"><div class="stat-mini-emoji">📚</div><div class="stat-mini-val">12</div><div class="stat-mini-lbl">Lecciones</div></div>
+      <div class="stat-mini"><div class="stat-mini-emoji">⚡</div><div class="stat-mini-val">1,240</div><div class="stat-mini-lbl">XP Total</div></div>
+      <div class="stat-mini"><div class="stat-mini-emoji">🏆</div><div class="stat-mini-val">4</div><div class="stat-mini-lbl">Badges</div></div>
+      <div class="stat-mini"><div class="stat-mini-emoji">✅</div><div class="stat-mini-val">94%</div><div class="stat-mini-lbl">Precisión</div></div>
+      <div class="stat-mini"><div class="stat-mini-emoji">📅</div><div class="stat-mini-val">18</div><div class="stat-mini-lbl">Días activo</div></div>
+    </div>
+
+    <div class="badges-section">
+      <div class="section-title" style="padding:20px 0 12px">Mis logros</div>
+      <div class="badges-grid">
+        <div class="badge-item"><div class="badge-item-emoji">🚀</div><div class="badge-item-name">Primer paso</div></div>
+        <div class="badge-item"><div class="badge-item-emoji">🔥</div><div class="badge-item-name">Racha ×7</div></div>
+        <div class="badge-item"><div class="badge-item-emoji">🎯</div><div class="badge-item-name">Perfecto</div></div>
+        <div class="badge-item"><div class="badge-item-emoji">🧠</div><div class="badge-item-name">Estratega</div></div>
+        <div class="badge-item locked"><div class="badge-item-emoji">📈</div><div class="badge-item-name">Inversionista</div></div>
+        <div class="badge-item locked"><div class="badge-item-emoji">🏦</div><div class="badge-item-name">Banquero</div></div>
+        <div class="badge-item locked"><div class="badge-item-emoji">🕊️</div><div class="badge-item-name">Libre</div></div>
+        <div class="badge-item locked"><div class="badge-item-emoji">💎</div><div class="badge-item-name">Diamante</div></div>
+      </div>
+    </div>
+
+    <div class="next-level-card">
+      <div class="next-level-title">Siguiente nivel: Constructor 🏗️</div>
+      <div class="next-level-sub">Te faltan 760 XP · Aprende esto para llegar:</div>
+      <div class="topics-row">
+        <div class="topic-chip">Fondo de emergencia</div>
+        <div class="topic-chip">Metas financieras</div>
+        <div class="topic-chip">Deuda buena vs mala</div>
+      </div>
+    </div>
+    <div style="height:20px"></div>
+  </div>
+  <div class="navbar">
+    <button class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+    <button class="nav-item" onclick="goTo('lesson')"><span class="nav-icon">📚</span><span class="nav-label">Aprender</span></button>
+    <button class="nav-item active"><span class="nav-icon">👤</span><span class="nav-label">Perfil</span></button>
+  </div>
+</div>
+
+</div>
+
+<script>
+let currentScreen = 'onboarding';
+let xp = 0;
+let lessonProgress = 25;
+
+function goTo(id) {
+  const curr = document.getElementById('screen-' + currentScreen);
+  const next = document.getElementById('screen-' + id);
+  if (!next || id === currentScreen) return;
+  curr.classList.remove('active');
+  curr.classList.add('exit');
+  setTimeout(() => curr.classList.remove('exit'), 400);
+  next.classList.add('active');
+  currentScreen = id;
+  if (id === 'lesson') resetLesson();
+}
+
+function resetLesson() {
+  document.querySelectorAll('.q-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-1').classList.add('active');
+  xp = 0;
+  document.getElementById('xp-count').textContent = xp;
+  document.getElementById('lesson-progress').style.width = '25%';
+  document.querySelectorAll('.feedback-bar').forEach(f => { f.className = 'feedback-bar'; });
+  document.querySelectorAll('.option-btn').forEach(b => { b.classList.remove('correct','wrong'); b.disabled = false; });
+  document.getElementById('check-1').className = 'btn-check';
+  document.getElementById('check-2').className = 'btn-check';
+}
+
+function nextStep(n) {
+  document.querySelectorAll('.q-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-' + n).classList.add('active');
+  const progMap = {2: '50%', 3: '75%'};
+  if (progMap[n]) document.getElementById('lesson-progress').style.width = progMap[n];
+}
+
+function answer(btn, correct, qNum) {
+  const container = document.getElementById('options-' + qNum);
+  container.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+  const fb = document.getElementById('fb-' + qNum);
+  const checkBtn = document.getElementById('check-' + qNum);
+  if (correct) {
+    btn.classList.add('correct');
+    fb.className = 'feedback-bar correct show';
+    fb.querySelector('.feedback-icon').textContent = '✅';
+    fb.querySelector('strong').textContent = '¡Correcto!';
+    fb.querySelector('span').textContent = qNum === 1
+      ? 'El CAT incluye todo lo que pagas, no solo la tasa.'
+      : 'Siempre compara CATs, no solo tasas. El banco B te cuesta menos en total.';
+    xp += 25;
+    document.getElementById('xp-count').textContent = xp;
+  } else {
+    btn.classList.add('wrong');
+    container.querySelectorAll('.option-btn').forEach(b => {
+      if (b.onclick.toString().includes('true')) b.classList.add('correct');
+    });
+    fb.className = 'feedback-bar wrong show';
+    fb.querySelector('.feedback-icon').textContent = '❌';
+    fb.querySelector('strong').textContent = 'Casi...';
+    fb.querySelector('span').textContent = qNum === 1
+      ? 'El CAT suma intereses + comisiones + seguros. La tasa sola no dice todo.'
+      : 'La tasa más baja no siempre gana. Siempre revisa el CAT.';
+  }
+  checkBtn.className = 'btn-check ready';
+  document.getElementById('lesson-progress').style.width = qNum === 1 ? '65%' : '100%';
+}
+</script>
+</body>
+</html>
